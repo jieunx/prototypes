@@ -1,0 +1,936 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>CDS Web Components Stickersheet</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;700&family=Roboto+Mono:wght@400&family=Roboto:wght@400;500;700&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200"
+      rel="stylesheet"
+    />
+    <script src="https://www.gstatic.com/external_hosted/vega/vega.js"></script>
+    <script src="https://www.gstatic.com/external_hosted/vega_lite/vega-lite.js"></script>
+    <script src="https://www.gstatic.com/external_hosted/vega_embed/vega-embed.js"></script>
+    <link rel="stylesheet" href="../assets/styles.css" />
+    <script src="../assets/components-compiled.min.js"></script>
+    <style>
+      body {
+        margin: 0;
+        padding: 0;
+        overflow: hidden;
+        background-color: var(--cm-sys-color-background, #fff);
+      }
+      .page-layout {
+        display: flex;
+        flex-direction: column;
+        height: 100vh;
+        width: 100vw;
+      }
+      .content-wrapper {
+        display: flex;
+        flex: 1;
+        overflow: hidden;
+      }
+      .nav-wrapper {
+        flex-shrink: 0;
+        height: 100%;
+        border-right: 1px solid var(--cm-sys-color-hairline, #e0e0e0);
+      }
+      .main-content {
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+        overflow-y: auto;
+        padding-top: 32px;
+      }
+      /* Section specific styles */
+      .stickersheet-section {
+        display: none;
+        max-width: 1200px;
+        padding-bottom: 48px;
+      }
+      .stickersheet-section.active {
+        display: block;
+      }
+      .component-group {
+        margin-bottom: 48px;
+        padding: 0 48px;
+      }
+      .component-group h2 {
+        margin-top: 0;
+        margin-bottom: 16px;
+        padding-bottom: 8px;
+        border-bottom: 1px solid var(--cm-sys-color-hairline, #e0e0e0);
+        font-family: 'Google Sans', sans-serif;
+        font-weight: 400;
+        color: var(--cm-sys-color-on-surface, #202124);
+      }
+      .component-row {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 24px;
+        margin-bottom: 24px;
+        align-items: flex-start;
+      }
+      .demo-box {
+        border: 1px dashed var(--cm-sys-color-outline-variant, #bdc1c6);
+        padding: 24px;
+        border-radius: 4px;
+        background-color: var(--cm-sys-color-surface, #fff);
+        min-width: 200px;
+      }
+      .demo-box.dark-bg {
+        background-color: var(--cm-sys-color-inverse-surface, #3c4043);
+        color: var(--cm-sys-color-inverse-on-surface, #fff);
+      }
+      .demo-label {
+        font-size: 12px;
+        color: var(--cm-sys-color-on-surface-variant, #5f6368);
+        margin-bottom: 12px;
+        display: block;
+        font-family: 'Roboto Mono', monospace;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="page-layout">
+      <cdsw-platform-bar project="CDS Web Components Stickersheet"></cdsw-platform-bar>
+
+      <div class="content-wrapper">
+        <div class="nav-wrapper">
+          <cdsw-section-nav
+            id="stickersheet-nav"
+            header='{"type":"header","label":"Components","icon":{"name":"category"}}'
+            items='[
+          {"type":"item","label":"Buttons & Links","icon":{"name":"smart_button"},"id":"buttons","active":true},
+          {"type":"item","label":"Cards & Containers","icon":{"name":"view_carousel"},"id":"cards"},
+          {"type":"item","label":"Form Inputs & Selects","icon":{"name":"input"},"id":"forms"},
+          {"type":"item","label":"Feedback & Overlays","icon":{"name":"feedback"},"id":"feedback"},
+          {"type":"item","label":"Lists & Tables","icon":{"name":"format_list_bulleted"},"id":"lists"},
+          {"type":"item","label":"Typography & Misc","icon":{"name":"match_case"},"id":"typography"}
+        ]'
+          ></cdsw-section-nav>
+        </div>
+
+        <div class="main-content">
+          <!-- BUTTONS & LINKS SECTION -->
+          <div id="section-buttons" class="stickersheet-section active">
+            <cdsw-action-bar title="Buttons & Links"></cdsw-action-bar>
+
+            <div class="component-group">
+              <h2>cdsw-button</h2>
+              <div class="component-row">
+                <div class="demo-box">
+                  <span class="demo-label">variant="filled" primary</span>
+                  <cdsw-button variant="filled" primary label="Primary Filled"></cdsw-button>
+                </div>
+                <div class="demo-box">
+                  <span class="demo-label">variant="filled"</span>
+                  <cdsw-button variant="filled" label="Default Filled"></cdsw-button>
+                </div>
+                <div class="demo-box">
+                  <span class="demo-label">variant="stroked" primary</span>
+                  <cdsw-button variant="stroked" primary label="Primary Stroked"></cdsw-button>
+                </div>
+                <div class="demo-box">
+                  <span class="demo-label">variant="stroked"</span>
+                  <cdsw-button variant="stroked" label="Default Stroked"></cdsw-button>
+                </div>
+                <div class="demo-box">
+                  <span class="demo-label">variant="text" primary</span>
+                  <cdsw-button variant="text" primary label="Primary Text"></cdsw-button>
+                </div>
+                <div class="demo-box">
+                  <span class="demo-label">disabled</span>
+                  <cdsw-button
+                    variant="filled"
+                    primary
+                    label="Disabled"
+                    disabled
+                    disabled-tooltip='{"text":"Requires higher permissions","direction":"top"}'
+                  ></cdsw-button>
+                </div>
+              </div>
+              <div class="component-row">
+                <div class="demo-box">
+                  <span class="demo-label">icon-position="before"</span>
+                  <cdsw-button
+                    variant="filled"
+                    primary
+                    label="Create"
+                    icon='{"name":"add","filled":true}'
+                  ></cdsw-button>
+                </div>
+                <div class="demo-box">
+                  <span class="demo-label">icon-position="after"</span>
+                  <cdsw-button
+                    variant="stroked"
+                    label="Open"
+                    icon-position="after"
+                    icon='{"name":"open_in_new"}'
+                  ></cdsw-button>
+                </div>
+                <div class="demo-box">
+                  <span class="demo-label">small</span>
+                  <cdsw-button variant="stroked" primary small label="Small Button"></cdsw-button>
+                </div>
+              </div>
+            </div>
+
+            <div class="component-group">
+              <h2>cdsw-split-button</h2>
+              <div class="component-row">
+                <div class="demo-box">
+                  <span class="demo-label">primary</span>
+                  <cdsw-split-button
+                    label="Create Resource"
+                    primary
+                    variant="filled"
+                    menu='[{"items":[{"label":"VM Instance"},{"label":"Storage Bucket"}]}]'
+                  ></cdsw-split-button>
+                </div>
+              </div>
+            </div>
+
+            <div class="component-group">
+              <h2>cdsw-toggle-button & cdsw-toggle-button-group</h2>
+              <div class="component-row">
+                <div class="demo-box">
+                  <span class="demo-label">selection="single"</span>
+                  <cdsw-toggle-button-group selection="single">
+                    <cdsw-toggle-button
+                      label="Chart"
+                      icon-unselected="bar_chart"
+                      selected
+                    ></cdsw-toggle-button>
+                    <cdsw-toggle-button
+                      label="Table"
+                      icon-unselected="table_chart"
+                    ></cdsw-toggle-button>
+                    <cdsw-toggle-button
+                      label="JSON"
+                      icon-unselected="data_object"
+                    ></cdsw-toggle-button>
+                  </cdsw-toggle-button-group>
+                </div>
+              </div>
+            </div>
+
+            <div class="component-group">
+              <h2>cdsw-link</h2>
+              <div class="component-row">
+                <div class="demo-box">
+                  <span class="demo-label">standard text</span>
+                  <cdsw-link text="Review documentation" href="#"></cdsw-link>
+                </div>
+                <div class="demo-box">
+                  <span class="demo-label">external links</span>
+                  <cdsw-link
+                    text="Google Cloud Help"
+                    href="#"
+                    icon='{"name":"open_in_new"}'
+                    icon-position="after"
+                    new-tab
+                  ></cdsw-link>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- CARDS & CONTAINERS SECTION -->
+          <div id="section-cards" class="stickersheet-section">
+            <cdsw-action-bar title="Cards & Containers"></cdsw-action-bar>
+
+            <div class="component-group">
+              <h2>cdsw-card</h2>
+              <div class="component-row">
+                <div class="demo-box" style="flex: 1; max-width: 400px">
+                  <span class="demo-label">appearance="outlined"</span>
+                  <cdsw-card
+                    appearance="outlined"
+                    title="Instance Health"
+                    subtitle="Monitored in real-time"
+                  >
+                    <div slot="content">
+                      <cdsw-text type="body">
+                        CPU utilization is currently averaging 45%. Memory usage is steady.
+                      </cdsw-text>
+                    </div>
+                    <div slot="actions">
+                      <cdsw-button variant="stroked" label="View Metrics"></cdsw-button>
+                      <cdsw-button variant="text" label="Dismiss"></cdsw-button>
+                    </div>
+                  </cdsw-card>
+                </div>
+                <div class="demo-box" style="flex: 1; max-width: 400px">
+                  <span class="demo-label">appearance="raised"</span>
+                  <cdsw-card
+                    appearance="raised"
+                    title="Billing Alert"
+                    subtitle="Approaching budget threshold"
+                  >
+                    <div slot="content">
+                      <cdsw-text type="body">
+                        You have spent $450 of your $500 monthly budget.
+                      </cdsw-text>
+                    </div>
+                    <div slot="actions">
+                      <cdsw-button variant="filled" primary label="Manage Budget"></cdsw-button>
+                    </div>
+                  </cdsw-card>
+                </div>
+              </div>
+            </div>
+
+            <div class="component-group">
+              <h2>cdsw-rich-card</h2>
+              <div class="component-row">
+                <div class="demo-box" style="flex: 1; min-width: 300px">
+                  <span class="demo-label">icon-name, link</span>
+                  <cdsw-rich-card
+                    appearance="outlined"
+                    title="Cloud Storage"
+                    subtitle="Object storage for companies of all sizes"
+                    icon-name="cloud"
+                    link="#"
+                  >
+                    <div slot="title-actions">
+                      <cdsw-badge type="preview"></cdsw-badge>
+                    </div>
+                    <div slot="content">
+                      <cdsw-text type="body" size="small">
+                        Store any amount of data. Retrieve it as often as you'd like.
+                      </cdsw-text>
+                    </div>
+                  </cdsw-rich-card>
+                </div>
+              </div>
+            </div>
+
+            <div class="component-group">
+              <h2>cdsw-promotion-card</h2>
+              <div class="component-row">
+                <div class="demo-box" style="width: 100%">
+                  <span class="demo-label">dismissible</span>
+                  <cdsw-promotion-card
+                    title="Try the new standard SQL dialect in BigQuery"
+                    dismissible
+                  >
+                    <div slot="content">
+                      <cdsw-text type="body">
+                        Experience better performance and more SQL 2011 compliance.
+                      </cdsw-text>
+                    </div>
+                    <div slot="actions">
+                      <cdsw-button variant="stroked" label="Learn more"></cdsw-button>
+                      <cdsw-button variant="text" label="Enable now" primary></cdsw-button>
+                    </div>
+                  </cdsw-promotion-card>
+                </div>
+              </div>
+            </div>
+
+            <div class="component-group">
+              <h2>cdsw-details</h2>
+              <div class="component-row">
+                <div class="demo-box" style="width: 100%">
+                  <span class="demo-label">collapsible content</span>
+                  <cdsw-details label="Show advanced configuration options">
+                    <div
+                      slot="content"
+                      style="
+                        padding: 16px;
+                        border: 1px solid var(--cm-sys-color-hairline, #e0e0e0);
+                        margin-top: 8px;
+                      "
+                    >
+                      <cdsw-text-field label="Custom timeout (ms)" value="3000"></cdsw-text-field>
+                    </div>
+                  </cdsw-details>
+                </div>
+              </div>
+            </div>
+
+            <div class="component-group">
+              <h2>cdsw-datavis-envelope</h2>
+              <div class="component-row">
+                <div class="demo-box" style="width: 100%">
+                  <span class="demo-label">Vega-Lite specs</span>
+                  <cdsw-datavis-envelope
+                    title="Total Requests per Minute"
+                    description="Aggregated traffic across all regions over the last hour."
+                    specification='{
+                  "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
+                  "data": {
+                    "values": [
+                      {"time": "10:00", "requests": 150},
+                      {"time": "10:10", "requests": 280},
+                      {"time": "10:20", "requests": 340},
+                      {"time": "10:30", "requests": 290},
+                      {"time": "10:40", "requests": 450},
+                      {"time": "10:50", "requests": 380}
+                    ]
+                  },
+                  "mark": {"type": "area", "line": true, "color": "#1A73E8"},
+                  "encoding": {
+                    "x": {"field": "time", "type": "nominal", "axis": {"title": "Time"}},
+                    "y": {"field": "requests", "type": "quantitative", "axis": {"title": "Request Count"}}
+                  },
+                  "width": "container",
+                  "height": 200
+                }'
+                  ></cdsw-datavis-envelope>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- FORM INPUTS & SELECTS SECTION -->
+          <div id="section-forms" class="stickersheet-section">
+            <cdsw-action-bar title="Form Inputs & Selects"></cdsw-action-bar>
+
+            <div class="component-group">
+              <h2>cdsw-text-field & cdsw-filter</h2>
+              <div class="component-row">
+                <div class="demo-box" style="flex: 1">
+                  <span class="demo-label">standard</span>
+                  <cdsw-text-field
+                    label="Instance Name"
+                    placeholder="e.g. web-server-01"
+                    hint="Must be unique within the zone."
+                  ></cdsw-text-field>
+                </div>
+                <div class="demo-box" style="flex: 1">
+                  <span class="demo-label">textarea, readonly</span>
+                  <cdsw-text-field
+                    label="Startup Script"
+                    textarea
+                    rows="3"
+                    value="#!/bin/bash\necho 'hello world'"
+                    readonly
+                  ></cdsw-text-field>
+                </div>
+                <div class="demo-box" style="flex: 1">
+                  <span class="demo-label">cdsw-filter</span>
+                  <cdsw-filter filter-auto-suggester></cdsw-filter>
+                </div>
+              </div>
+            </div>
+
+            <div class="component-group">
+              <h2>cdsw-select & cdsw-date-picker</h2>
+              <div class="component-row">
+                <div class="demo-box" style="flex: 1">
+                  <span class="demo-label">cdsw-select</span>
+                  <cdsw-select
+                    label="Region"
+                    options='["us-central1 (Iowa)", "us-east1 (South Carolina)", "europe-west1 (Belgium)"]'
+                    value="us-central1 (Iowa)"
+                  ></cdsw-select>
+                </div>
+                <div class="demo-box" style="flex: 1">
+                  <span class="demo-label">cdsw-date-picker</span>
+                  <cdsw-date-picker
+                    label="Retention expiration date"
+                    value="2026-12-31"
+                  ></cdsw-date-picker>
+                </div>
+              </div>
+            </div>
+
+            <div class="component-group">
+              <h2>cdsw-checkbox, cdsw-radio-group & cdsw-slide-toggle</h2>
+              <div class="component-row">
+                <div class="demo-box">
+                  <span class="demo-label">cdsw-checkbox</span>
+                  <div style="display: flex; flex-direction: column; gap: 8px">
+                    <cdsw-checkbox
+                      label="Enable deletion protection"
+                      checked
+                      hint="Prevents accidental deletion"
+                    ></cdsw-checkbox>
+                    <cdsw-checkbox label="Enable automated backups"></cdsw-checkbox>
+                  </div>
+                </div>
+                <div class="demo-box">
+                  <span class="demo-label">cdsw-radio-group</span>
+                  <cdsw-radio-group
+                    label="Boot disk type"
+                    name="disk-type"
+                    value="pd-ssd"
+                    items='[
+                  {"label": "Standard persistent disk", "value": "pd-standard"},
+                  {"label": "Balanced persistent disk", "value": "pd-balanced"},
+                  {"label": "SSD persistent disk", "value": "pd-ssd"}
+                ]'
+                  ></cdsw-radio-group>
+                </div>
+                <div class="demo-box">
+                  <span class="demo-label">cdsw-slide-toggle</span>
+                  <div style="display: flex; flex-direction: column; gap: 16px">
+                    <cdsw-slide-toggle
+                      label="Public IP access"
+                      selected
+                      hint="Assign a public IPv4 address to instances"
+                    ></cdsw-slide-toggle>
+                    <cdsw-slide-toggle
+                      label="Confidential computing"
+                      hint="Encrypt data in memory"
+                    ></cdsw-slide-toggle>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="component-group">
+              <h2>cdsw-chip & cdsw-filter-chips</h2>
+              <div class="component-row">
+                <div class="demo-box" style="flex: 1">
+                  <span class="demo-label">cdsw-chip variants</span>
+                  <div style="display: flex; gap: 8px; flex-wrap: wrap">
+                    <cdsw-chip label="us-east1"></cdsw-chip>
+                    <cdsw-chip label="ubuntu:20.04" removable></cdsw-chip>
+                    <cdsw-chip label="custom:metadata" editable></cdsw-chip>
+                    <cdsw-chip label="Suggestive Pill" suggestive></cdsw-chip>
+                  </div>
+                </div>
+                <div class="demo-box" style="flex: 1">
+                  <span class="demo-label">cdsw-filter-chips</span>
+                  <cdsw-filter-chips selection="multiple">
+                    <cdsw-chip label="Status: Running" selected selectable></cdsw-chip>
+                    <cdsw-chip label="Status: Stopped" selectable></cdsw-chip>
+                    <cdsw-chip label="OS: Linux" selected selectable></cdsw-chip>
+                  </cdsw-filter-chips>
+                </div>
+              </div>
+            </div>
+
+            <div class="component-group">
+              <h2>cdsw-slider & cdsw-interval-picker</h2>
+              <div class="component-row">
+                <div class="demo-box" style="flex: 1">
+                  <span class="demo-label">cdsw-slider</span>
+                  <div>
+                    <cdsw-text type="label" style="display: block; margin-bottom: 8px">
+                      Number of instances
+                    </cdsw-text>
+                    <cdsw-slider
+                      min="1"
+                      max="100"
+                      step="1"
+                      value="3"
+                      ticks
+                      thumb-label
+                    ></cdsw-slider>
+                  </div>
+                </div>
+                <div class="demo-box" style="flex: 1">
+                  <span class="demo-label">cdsw-interval-picker</span>
+                  <cdsw-interval-picker
+                    intervals='[{"label":"1 hour","duration":3600000},{"label":"6 hours","duration":21600000},{"label":"1 day","duration":86400000}]'
+                    has-custom
+                  ></cdsw-interval-picker>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- FEEDBACK & OVERLAYS SECTION -->
+          <div id="section-feedback" class="stickersheet-section">
+            <cdsw-action-bar title="Feedback & Overlays"></cdsw-action-bar>
+
+            <div class="component-group">
+              <h2>cdsw-message & cdsw-empty-state</h2>
+              <div class="component-row">
+                <div
+                  class="demo-box"
+                  style="flex: 1; display: flex; flex-direction: column; gap: 16px"
+                >
+                  <span class="demo-label">cdsw-message variants</span>
+                  <cdsw-message type="informational" vertical-alignment>
+                    New features are available for Cloud Run. Review the latest release notes.
+                    <cdsw-button slot="actions" variant="text" label="Review"></cdsw-button>
+                  </cdsw-message>
+                  <cdsw-message type="warning" vertical-alignment>
+                    Your TLS certificates are expiring in 5 days.
+                    <cdsw-button slot="actions" variant="text" label="Renew Now"></cdsw-button>
+                  </cdsw-message>
+                  <cdsw-message type="error" vertical-alignment>
+                    Failed to deploy instance group 'web-fleet-primary'. See logs for details.
+                  </cdsw-message>
+                  <cdsw-message type="success" vertical-alignment>
+                    Database migration completed successfully.
+                  </cdsw-message>
+                </div>
+                <div class="demo-box" style="flex: 1">
+                  <span class="demo-label">cdsw-empty-state</span>
+                  <cdsw-empty-state
+                    title="No active instances"
+                    body="You don't have any compute instances running in this zone."
+                    illustration-url="https://www.gstatic.com/pantheon/images/welcome/supercloud.svg"
+                  >
+                    <cdsw-button
+                      slot="link"
+                      variant="filled"
+                      primary
+                      label="Create Instance"
+                    ></cdsw-button>
+                  </cdsw-empty-state>
+                </div>
+              </div>
+            </div>
+
+            <div class="component-group">
+              <h2>cdsw-progress-bar & cdsw-progress-spinner</h2>
+              <div class="component-row">
+                <div class="demo-box" style="flex: 1">
+                  <span class="demo-label">cdsw-progress-bar</span>
+                  <div style="margin-bottom: 24px">
+                    <cdsw-text type="label" style="display: block; margin-bottom: 8px">
+                      Determinate (45%)
+                    </cdsw-text>
+                    <cdsw-progress-bar max="100" value="45"></cdsw-progress-bar>
+                  </div>
+                  <div>
+                    <cdsw-text type="label" style="display: block; margin-bottom: 8px">
+                      Indeterminate
+                    </cdsw-text>
+                    <cdsw-progress-bar></cdsw-progress-bar>
+                  </div>
+                </div>
+                <div class="demo-box" style="display: flex; gap: 32px; align-items: center">
+                  <div>
+                    <span class="demo-label">cdsw-progress-spinner (75%)</span>
+                    <cdsw-progress-spinner value="75"></cdsw-progress-spinner>
+                  </div>
+                  <div>
+                    <span class="demo-label">Indeterminate</span>
+                    <cdsw-progress-spinner></cdsw-progress-spinner>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="component-group">
+              <h2>Tooltips, Dialogs & Callouts</h2>
+              <div class="component-row">
+                <div class="demo-box">
+                  <span class="demo-label">cdsw-tooltip & cdsw-help-button</span>
+                  <div style="display: flex; gap: 24px; align-items: center; margin-top: 16px">
+                    <cdsw-tooltip content="Copy to clipboard" position="top">
+                      <cdsw-button
+                        slot="trigger"
+                        variant="stroked"
+                        icon='{"name":"content_copy"}Label'
+                      ></cdsw-button>
+                    </cdsw-tooltip>
+                    <cdsw-help-button position="right">
+                      <span slot="content">
+                        This setting determines whether external applications can access this API.
+                      </span>
+                    </cdsw-help-button>
+                  </div>
+                </div>
+                <div class="demo-box">
+                  <span class="demo-label">cdsw-badge</span>
+                  <div style="display: flex; gap: 16px; align-items: center">
+                    <cdsw-badge type="new"></cdsw-badge>
+                    <cdsw-badge type="preview"></cdsw-badge>
+                  </div>
+                </div>
+                <div class="demo-box">
+                  <span class="demo-label">cdsw-dialog (Interactive trigger)</span>
+                  <cdsw-button
+                    id="btn-open-dialog"
+                    variant="stroked"
+                    label="Open Dialog"
+                  ></cdsw-button>
+
+                  <cdsw-dialog
+                    id="demo-dialog"
+                    heading="Delete Resource?"
+                    triggerElementId="btn-open-dialog"
+                    position="center"
+                  >
+                    <div slot="content">
+                      <cdsw-text type="body">
+                        Are you sure you want to delete 'web-server-01'? This action cannot be
+                        undone and all data on the attached disks will be permanently lost.
+                      </cdsw-text>
+                    </div>
+                    <div slot="actions">
+                      <cdsw-button
+                        variant="stroked"
+                        label="Cancel"
+                        onclick="document.getElementById('demo-dialog').open = false"
+                      ></cdsw-button>
+                      <cdsw-button
+                        variant="filled"
+                        primary
+                        label="Delete"
+                        onclick="document.getElementById('demo-dialog').open = false"
+                      ></cdsw-button>
+                    </div>
+                  </cdsw-dialog>
+                  <script>
+                    document.getElementById('btn-open-dialog').addEventListener('click', () => {
+                      document.getElementById('demo-dialog').open = true;
+                    });
+                  </script>
+                </div>
+
+                <div class="demo-box" style="position: relative">
+                  <span class="demo-label">cdsw-callout (Anchored)</span>
+                  <cdsw-button
+                    id="btn-callout-anchor"
+                    variant="stroked"
+                    label="Show Callout"
+                  ></cdsw-button>
+
+                  <cdsw-callout
+                    id="demo-callout"
+                    target="btn-callout-anchor"
+                    heading="New Feature!"
+                    position="right"
+                    pointer-position="start"
+                  >
+                    <div slot="content">
+                      <cdsw-text type="body">
+                        You can now schedule automated backups directly from this page.
+                      </cdsw-text>
+                    </div>
+                    <div slot="footer">
+                      <cdsw-button
+                        variant="text"
+                        label="Got it"
+                        onclick="document.getElementById('demo-callout').open = false"
+                      ></cdsw-button>
+                    </div>
+                  </cdsw-callout>
+                  <script>
+                    document.getElementById('btn-callout-anchor').addEventListener('click', () => {
+                      document.getElementById('demo-callout').open =
+                        !document.getElementById('demo-callout').open;
+                    });
+                  </script>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- LISTS & TABLES SECTION -->
+          <div id="section-lists" class="stickersheet-section">
+            <cdsw-action-bar title="Lists & Tables"></cdsw-action-bar>
+
+            <div class="component-group">
+              <h2>cdsw-table</h2>
+              <div class="component-row">
+                <div class="demo-box" style="width: 100%">
+                  <span class="demo-label">Complex Data Table</span>
+                  <cdsw-table
+                    title="VM Instances"
+                    headers='[
+                  {"key":"name","label":"Name","sortable":true},
+                  {"key":"zone","label":"Zone"},
+                  {"key":"internalIp","label":"Internal IP"},
+                  {"key":"status","label":"Status"},
+                  {"key":"cpu","label":"CPU Utilization"}
+                ]'
+                    rows='[
+                  {
+                    "cells":{
+                      "name":{"type":"link","text":"instance-1","href":"#"},
+                      "zone":{"type":"text","value":"us-central1-a"},
+                      "internalIp":{"type":"text","value":"10.128.0.2"},
+                      "status":{"type":"status-icon","name":"check_circle","status":"success"},
+                      "cpu":{"type":"meter","value":42,"text":"42%"}
+                    }
+                  },
+                  {
+                    "cells":{
+                      "name":{"type":"link","text":"db-primary","href":"#"},
+                      "zone":{"type":"text","value":"us-central1-c"},
+                      "internalIp":{"type":"text","value":"10.128.0.5"},
+                      "status":{"type":"status-icon","name":"error","status":"error"},
+                      "cpu":{"type":"meter","value":98,"text":"98%"}
+                    }
+                  }
+                ]'
+                    selection-mode="multiple"
+                    show-selection-controls
+                    show-filter
+                  >
+                    <div slot="left-actions">
+                      <cdsw-button variant="text" icon='{"name":"refresh"}'></cdsw-button>
+                    </div>
+                    <div slot="right-actions">
+                      <cdsw-button variant="stroked" label="Create Instance"></cdsw-button>
+                    </div>
+                  </cdsw-table>
+                </div>
+              </div>
+            </div>
+
+            <div class="component-group">
+              <h2>cdsw-checklist & cdsw-cm-list</h2>
+              <div class="component-row">
+                <div class="demo-box" style="flex: 1">
+                  <span class="demo-label">cdsw-checklist (Sequential)</span>
+                  <cdsw-checklist
+                    type="sequential"
+                    active-item-index="1"
+                    items='[
+                  {"title":"Enable Compute Engine API","description":"Required to deploy instances.","state":"completed"},
+                  {"title":"Create billing account","description":"Set up billing to pay for resources.","state":"pending"},
+                  {"title":"Deploy first instance","description":"Launch a debian server.","state":"pending"}
+                ]'
+                  ></cdsw-checklist>
+                </div>
+                <div class="demo-box" style="flex: 1">
+                  <span class="demo-label">cdsw-cm-list</span>
+                  <cdsw-cm-list
+                    items='[
+                  {"title":"Manage IAM permissions","description":"Grant or revoke access for users and service accounts.","prefixIcon":{"name":"security"}},
+                  {"title":"View project quotas","description":"Check limits on API usage and resources.","prefixIcon":{"name":"data_usage"}},
+                  {"title":"Billing export","description":"Export billing data to BigQuery.","prefixIcon":{"name":"account_balance"}, "disabled":true}
+                ]'
+                  ></cdsw-cm-list>
+                </div>
+              </div>
+            </div>
+
+            <div class="component-group">
+              <h2>cdsw-key-value-list & cdsw-definition-list</h2>
+              <div class="component-row">
+                <div class="demo-box" style="flex: 1">
+                  <span class="demo-label">cdsw-key-value-list</span>
+                  <cdsw-key-value-list
+                    items='[
+                    {"key":"Machine type", "value":"e2-medium (2 vCPU, 4 GB memory)"},
+                    {"key":"Image", "value":"debian-11-bullseye-v20231010"},
+                    {"key":"Service account", "value":"compute@developer.gserviceaccount.com"}
+                  ]'
+                  ></cdsw-key-value-list>
+                </div>
+                <div class="demo-box" style="flex: 1">
+                  <span class="demo-label">cdsw-definition-list</span>
+                  <cdsw-definition-list
+                    items='[
+                  {"title":"VPC", "definition":"Virtual Private Cloud network provides connectivity for your VM instances, GKE clusters, and other resources."},
+                  {"title":"Subnet", "definition":"A segmentation of a VPC network IP address space."}
+                ]'
+                  ></cdsw-definition-list>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- TYPOGRAPHY & MISC SECTION -->
+          <div id="section-typography" class="stickersheet-section">
+            <cdsw-action-bar title="Typography & Misc Helpers"></cdsw-action-bar>
+
+            <div class="component-group">
+              <h2>cdsw-text</h2>
+              <div class="component-row">
+                <div class="demo-box" style="flex: 1">
+                  <span class="demo-label">Text Hierarchy</span>
+                  <div style="display: flex; flex-direction: column; gap: 16px">
+                    <cdsw-text type="display" size="large">Display Large</cdsw-text>
+                    <cdsw-text type="headline" size="large">Headline Large</cdsw-text>
+                    <cdsw-text type="title" size="large">Title Large</cdsw-text>
+                    <cdsw-text type="body" size="large">
+                      Body Large: This is a longer paragraph used for descriptions and general
+                      textual content within the application.
+                    </cdsw-text>
+                    <cdsw-text type="label" size="medium">
+                      Label Medium: Used for form labels and small UI elements.
+                    </cdsw-text>
+                  </div>
+                </div>
+                <div class="demo-box" style="flex: 1">
+                  <span class="demo-label">Editable & cdsw-icon</span>
+                  <div style="display: flex; flex-direction: column; gap: 16px">
+                    <div>
+                      <cdsw-text type="label">Click to edit me:</cdsw-text>
+                      <br />
+                      <cdsw-text type="body" size="large" editable>Editable Cluster Name</cdsw-text>
+                    </div>
+                    <cdsw-divider></cdsw-divider>
+                    <div>
+                      <cdsw-text type="label">cdsw-icon sizes & filling:</cdsw-text>
+                      <div style="display: flex; gap: 8px; align-items: center; margin-top: 8px">
+                        <cdsw-icon name="cloud"></cdsw-icon>
+                        <cdsw-icon name="cloud" large></cdsw-icon>
+                        <cdsw-icon name="cloud" large filled></cdsw-icon>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="component-group">
+              <h2>cdsw-code-snippet & cdsw-easy-copy</h2>
+              <div class="component-row">
+                <div class="demo-box" style="width: 100%">
+                  <span class="demo-label">cdsw-code-snippet</span>
+                  <cdsw-code-snippet
+                    shell
+                    code="gcloud compute instances create my-vm \
+    --project=my-project-id \
+    --zone=us-central1-a \
+    --machine-type=e2-medium \
+    --image-family=debian-11 \
+    --image-project=debian-cloud"
+                  ></cdsw-code-snippet>
+                </div>
+              </div>
+              <div class="component-row">
+                <div class="demo-box" style="flex: 1">
+                  <span class="demo-label">cdsw-easy-copy</span>
+                  <cdsw-easy-copy copy-text="1a2b3c4d5e6f7g8h9i0j" always-show-copy-button>
+                    <cdsw-text type="body"><code>1a2b3c4d5e6f7g8h9i0j</code></cdsw-text>
+                  </cdsw-easy-copy>
+                </div>
+                <div class="demo-box" style="flex: 1">
+                  <span class="demo-label">cdsw-tag</span>
+                  <cdsw-tag key-text="env" value-text="production"></cdsw-tag>
+                  <cdsw-tag key-text="team" value-text="frontend"></cdsw-tag>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      // Navigation script to switch sections
+      document.addEventListener('DOMContentLoaded', () => {
+        const nav = document.getElementById('stickersheet-nav');
+        if (nav) {
+          nav.addEventListener('nav-click', (e) => {
+            const id = e.detail.id;
+            if (id) {
+              // Hide all sections
+              document.querySelectorAll('.stickersheet-section').forEach((el) => {
+                el.classList.remove('active');
+              });
+              // Show selected
+              const target = document.getElementById('section-' + id);
+              if (target) {
+                target.classList.add('active');
+              }
+            }
+          });
+        }
+      });
+    </script>
+  </body>
+</html>

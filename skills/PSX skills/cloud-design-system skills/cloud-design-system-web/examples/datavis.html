@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Data Visualization Example - CDS</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;700&family=Roboto+Mono:wght@400&family=Roboto:wght@400;500;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet" />
+  <link rel="stylesheet" href="../assets/styles.css">
+  <script src="https://www.gstatic.com/external_hosted/vega/vega.js"></script>
+  <script src="https://www.gstatic.com/external_hosted/vega_lite/vega-lite.js"></script>
+  <script src="https://www.gstatic.com/external_hosted/vega_embed/vega-embed.js"></script>
+  <script src="../assets/components-compiled.min.js"></script>
+  <style>
+    body {
+      margin: 0;
+      padding: 24px;
+      background-color: var(--cm-sys-color-surface-container);
+      font-family: var(--cm-sys-type-body-medium-font-family);
+    }
+    .container {
+      max-width: 1000px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 32px;
+    }
+    .header {
+      margin-bottom: 8px;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(450px, 1fr));
+      gap: 24px;
+    }
+    @media (max-width: 500px) {
+      .grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="header">
+      <cdsw-text type="headline-medium">Cloud Monitoring Dashboards</cdsw-text>
+      <cdsw-text type="body-large" style="color: var(--cm-sys-color-on-surface-variant)">
+        Real-time visibility into infrastructure health and resource utilization.
+      </cdsw-text>
+    </div>
+
+    <div class="grid">
+      <cdsw-datavis-envelope
+        title="Compute Engine: vCPU Utilization"
+        description="Aggregated CPU usage (%) across all production clusters in us-central1."
+        specification='{
+          "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
+          "description": "CPU utilization over time",
+          "data": {
+            "values": [
+              {"time": "2024-01-01T00:00:00", "usage": 45},
+              {"time": "2024-01-01T04:00:00", "usage": 32},
+              {"time": "2024-01-01T08:00:00", "usage": 58},
+              {"time": "2024-01-01T12:00:00", "usage": 82},
+              {"time": "2024-01-01T16:00:00", "usage": 74},
+              {"time": "2024-01-01T20:00:00", "usage": 51},
+              {"time": "2024-01-02T00:00:00", "usage": 42}
+            ]
+          },
+          "width": "container",
+          "height": 200,
+          "mark": {"type": "area", "line": true, "point": true, "color": "#4285F4", "opacity": 0.3},
+          "encoding": {
+            "x": {"field": "time", "type": "temporal", "title": "Time"},
+            "y": {"field": "usage", "type": "quantitative", "title": "Usage (%)", "scale": {"domain": [0, 100]}}
+          }
+        }'
+      ></cdsw-datavis-envelope>
+
+      <cdsw-datavis-envelope
+        title="Storage Allocation by Class"
+        description="Distribution of total storage volume across different storage tiers (GB)."
+        specification='{
+          "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
+          "description": "Storage by class donut chart",
+          "data": {
+            "values": [
+              {"class": "Standard", "value": 4500},
+              {"class": "Nearline", "value": 2800},
+              {"class": "Coldline", "value": 1200},
+              {"class": "Archive", "value": 600}
+            ]
+          },
+          "width": "container",
+          "height": 200,
+          "mark": {"type": "arc", "innerRadius": 50, "stroke": "#fff"},
+          "encoding": {
+            "theta": {"field": "value", "type": "quantitative"},
+            "color": {
+              "field": "class", 
+              "type": "nominal",
+              "scale": {"range": ["#4285F4", "#34A853", "#FBBC04", "#EA4335"]},
+              "legend": {"orient": "right"}
+            }
+          }
+        }'
+      ></cdsw-datavis-envelope>
+
+      <cdsw-datavis-envelope
+        title="API Requests by Service"
+        description="Total incoming request volume (k) per second for core APIs."
+        specification='{
+          "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
+          "description": "API requests bar chart",
+          "data": {
+            "values": [
+              {"service": "Compute", "requests": 425},
+              {"service": "Storage", "requests": 280},
+              {"service": "BigQuery", "requests": 590},
+              {"service": "Pub/Sub", "requests": 140},
+              {"service": "IAM", "requests": 310}
+            ]
+          },
+          "width": "container",
+          "height": 200,
+          "mark": {"type": "bar", "cornerRadiusTop": 4, "color": "#4285F4"},
+          "encoding": {
+            "x": {"field": "service", "type": "nominal", "title": "Service", "axis": {"labelAngle": 0}},
+            "y": {"field": "requests", "type": "quantitative", "title": "k req/sec"}
+          }
+        }'
+      ></cdsw-datavis-envelope>
+
+      <cdsw-datavis-envelope
+        title="Network Throughput: Ingress vs Egress"
+        description="Comparison of data traffic volumes (Mbps) across the VPC network."
+        specification='{
+          "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
+          "description": "Network throughput line chart",
+          "data": {
+            "values": [
+              {"time": 0, "type": "Ingress", "val": 120},
+              {"time": 1, "type": "Ingress", "val": 150},
+              {"time": 2, "type": "Ingress", "val": 110},
+              {"time": 3, "type": "Ingress", "val": 180},
+              {"time": 0, "type": "Egress", "val": 80},
+              {"time": 1, "type": "Egress", "val": 95},
+              {"time": 2, "type": "Egress", "val": 85},
+              {"time": 3, "type": "Egress", "val": 105}
+            ]
+          },
+          "width": "container",
+          "height": 200,
+          "mark": {"type": "line", "point": true},
+          "encoding": {
+            "x": {"field": "time", "type": "ordinal", "title": "Time Interval"},
+            "y": {"field": "val", "type": "quantitative", "title": "Mbps"},
+            "color": {"field": "type", "type": "nominal", "scale": {"range": ["#4285F4", "#34A853"]}}
+          }
+        }'
+      ></cdsw-datavis-envelope>
+    </div>
+  </div>
+</body>
+</html>

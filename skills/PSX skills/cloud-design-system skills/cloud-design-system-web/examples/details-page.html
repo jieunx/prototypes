@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Details Page Example</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;700&family=Roboto+Mono:wght@400&family=Roboto:wght@400;500;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet" />
+  <link rel="stylesheet" href="../assets/styles.css">
+  <script src="../assets/components-compiled.min.js"></script>
+</head>
+<body>
+<cdsw-details-page page-title="my-resource-123">
+  <cdsw-action-bar slot="action-bar" title="My Resource Details">
+    <cdsw-button slot="navigation-button" variant="text" aria-label="Back" icon='{"name": "arrow_back"}'></cdsw-button>
+    <div slot="middle-buttons">
+      <cdsw-button variant="text" primary label="Edit" icon='{"name": "edit"}'></cdsw-button>
+      <cdsw-button variant="text" primary label="Delete" icon='{"name": "delete"}'></cdsw-button>
+      <cdsw-button variant="text" primary label="Custom action" icon='{"name": "refresh"}'></cdsw-button>
+      <cdsw-button variant="text" primary label="Permissions" icon='{"name": "person"}'></cdsw-button>
+    </div>
+  </cdsw-action-bar>
+
+  <cdsw-text>
+    This is an example of a basic details page.
+  </cdsw-text>
+
+  <cdsw-scorecard slot="scorecards">
+    <cdsw-scorecard-cell label="CPU Usage" value="45.2%">
+      <span slot="footnote">Normal</span>
+    </cdsw-scorecard-cell>
+    <cdsw-scorecard-cell label="Memory" value="2.4 GB">
+      <span slot="footnote">80% used</span>
+    </cdsw-scorecard-cell>
+    <cdsw-scorecard-cell label="Requests" value="1.2k">
+      <span slot="footnote">Last 1 hour</span>
+    </cdsw-scorecard-cell>
+  </cdsw-scorecard>
+
+  <cdsw-key-value-list
+    slot="key-value-list"
+    items='[{"key":"Key 1","value":"Value 1"},{"key":"Key 2","value":"Value 2"},{"key":"Key 3","value":"Value 3"}]'
+  ></cdsw-key-value-list>
+
+  <cdsw-table
+    slot="table"
+    title="My Child Resources"
+    headers='[{"key":"status","label":"Status"},{"key":"name","label":"Name","sortable":true,"sortDirection":"asc"},{"key":"creationTime","label":"Creation Time"},{"key":"labels","label":"Labels"}]'
+    rows='[{"cells":{"status":{"type":"status-icon","name":"check_circle","status":"success"},"name":{"type":"text","value":"Child 1"},"creationTime":{"type":"text","value":"February 1, 2025"},"labels":{"type":"tags","items":[{"keyText":"env","valueText":"prod"}]}}}]'
+    selection-mode="multiple"
+    show-selection-controls
+    show-filter
+    show-columns-chooser
+    show-pagination
+  >
+    <div slot="left-actions">
+      <cdsw-button variant="text" primary small label="Create" icon='{"name": "add"}'></cdsw-button>
+    </div>
+  </cdsw-table>
+</cdsw-details-page>
+</body>
+</html>

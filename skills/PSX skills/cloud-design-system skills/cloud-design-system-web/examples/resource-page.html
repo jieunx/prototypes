@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Resource Page Example</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;700&family=Roboto+Mono:wght@400&family=Roboto:wght@400;500;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet" />
+  <link rel="stylesheet" href="../assets/styles.css">
+  <script src="../assets/components-compiled.min.js"></script>
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      overflow: hidden;
+    }
+    .resource-page-demo {
+      display: flex;
+      flex-direction: column;
+      height: 100vh;
+      width: 100vw;
+    }
+    .content-wrapper {
+      display: flex;
+      flex: 1;
+      overflow: hidden;
+    }
+    .section-nav-wrapper {
+      flex-shrink: 0;
+      height: 100%;
+      border-right: 1px solid var(--cm-sys-color-hairline, #e0e0e0);
+    }
+    .main-content {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      overflow-y: auto;
+    }
+  </style>
+</head>
+<body>
+<div class="resource-page-demo">
+  <cdsw-platform-bar 
+    project="Cloud Design System" 
+    consoleNavEnabled 
+    console-nav-items='[{"type":"home","label":"Home","icon":{"name":"home"},"active":true},{"type":"group","label":"Pinned","actionIcon":"edit","items":[{"type":"default","label":"Compute Engine","icon":{"name":"cloud"},"pinned":true},{"type":"default","label":"Cloud Storage","icon":{"name":"folder"},"pinned":true}]},{"type":"horizontal-rule"},{"type":"group","label":"Services","items":[{"type":"default","label":"Kubernetes Engine","icon":{"name":"dataset"}},{"type":"default","label":"Cloud Functions","icon":{"name":"functions"}},{"type":"default","label":"IAM & Admin","icon":{"name":"security"},"badge":"New"}]}]'
+  ></cdsw-platform-bar>
+            
+  <div class="content-wrapper">
+    <div class="section-nav-wrapper">
+      <cdsw-section-nav
+        header='{"type":"header","label":"App Engine","icon":{"name":"cloud"}}'
+        items='[{"type":"item","label":"Dashboard","icon":{"name":"dashboard"},"id":"shell-dashboard"},{"type":"item","label":"Services","icon":{"name":"share"},"id":"shell-services"},{"type":"item","label":"Versions","icon":{"name":"history"},"active":true,"id":"shell-versions"},{"type":"item","label":"Source","icon":{"name":"description"},"id":"shell-source"},{"type":"item","label":"Task queues","icon":{"name":"list_alt"},"id":"shell-task-queues"},{"type":"item","label":"Cron jobs","icon":{"name":"schedule"},"id":"shell-cron-jobs"},{"type":"item","label":"Firewall rules","icon":{"name":"fence"},"id":"shell-firewall"},{"type":"item","label":"Datastore","icon":{"name":"data_object"},"id":"shell-datastore"},{"type":"item","label":"Search","icon":{"name":"search"},"id":"shell-search"},{"type":"item","label":"Settings","icon":{"name":"settings"},"id":"shell-settings"}]'
+        footer-items='[{"type":"item","label":"API & Reference","icon":{"name":"wysiwyg"},"id":"shell-api"},{"type":"item","label":"Code Samples","icon":{"name":"code"},"id":"shell-code"}]'
+        collapsed
+      ></cdsw-section-nav>
+    </div>
+
+    <div class="main-content">
+      <cdsw-universal-breadcrumb-bar items='[{"label":"App Engine","href":"#"},{"label":"Versions","interactive":false}]'></cdsw-universal-breadcrumb-bar>
+
+      <cdsw-resource-list-page>
+        <cdsw-action-bar title="Versions" slot="action-bar">
+          <div slot="middle-buttons">
+            <cdsw-button variant="text" primary label="Refresh" icon='{"name":"refresh", "filled": true}'></cdsw-button>
+            <cdsw-button variant="text" primary label="Delete" disabled icon='{"name":"delete", "filled": true}'></cdsw-button>
+            <cdsw-button variant="text" primary label="Stop" disabled icon='{"name":"stop", "filled": true}'></cdsw-button>
+            <cdsw-button variant="text" primary label="Start" disabled icon='{"name":"play_arrow", "filled": true}'></cdsw-button>
+            <cdsw-button variant="text" primary label="Migrate traffic" disabled icon='{"name":"swap_horiz", "filled": true}'></cdsw-button>
+            <cdsw-button variant="text" primary label="Split traffic" icon='{"name":"call_split"}'></cdsw-button>
+          </div>
+          <div slot="right-buttons">
+            <cdsw-button variant="text" primary label="Learn" icon='{"name":"school", "filled": true}'></cdsw-button>
+          </div>
+        </cdsw-action-bar>
+        <div>
+          <cdsw-select label="Service" options='["default", "another service"]' value="default"></cdsw-select>
+        </div>
+        <cdsw-table
+          slot="table"
+          headers='[{"key":"version","label":"Version"},{"key":"status","label":"Status"},{"key":"trafficAllocation","label":"Traffic Allocation"},{"key":"instances","label":"Instances","tooltip":"Number of instances"},{"key":"runtime","label":"Runtime"},{"key":"runtimeLifecycle","label":"Runtime Lifecycle","tooltip":"Runtime Lifecycle"},{"key":"environment","label":"Environment"},{"key":"size","label":"Size"},{"key":"serviceAccount","label":"Service Account"},{"key":"deployed","label":"Deployed"},{"key":"diagnose","label":"Diagnose"},{"key":"config","label":"Config"}]'
+          rows='[{"cells":{"version":{"type":"link","text":"live"},"status":"Serving","trafficAllocation":{"type":"meter","value":100,"text":"100%"},"instances":{"type":"link","text":"1"},"runtime":"python312","runtimeLifecycle":"General Availability (GA)","environment":"Standard","size":"247.1 MB","serviceAccount":"cloud-design-system.google.com@...","deployed":"Jul 17, 2025, 1:31:03 PM","diagnose":{"type":"link","text":"Logs"},"config":{"type":"link","text":"View"}},"selected":false}]'
+          selection-mode="multiple"
+          show-selection-controls
+          show-filter
+          show-columns-chooser
+          show-pagination
+        >      
+        </cdsw-table>
+      </cdsw-resource-list-page>
+    </div>
+  </div>
+</div>
+</body>
+</html>

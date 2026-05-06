@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Icon Loading Reproduction</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;700&family=Roboto+Mono:wght@400&family=Roboto:wght@400;500;700&display=swap" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet" />
+    <!-- Relative paths to skill assets -->
+    <link rel="stylesheet" href="../assets/styles.css">
+    <script src="../assets/components-compiled.min.js"></script>
+    <style>
+        body {
+            padding: 24px;
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+        .test-case {
+            border: 1px solid #ccc;
+            padding: 16px;
+            border-radius: 8px;
+        }
+    </style>
+</head>
+<body>
+    <h1>Icon Loading Reproduction</h1>
+    
+    <div class="test-case">
+        <h3>Direct cdsw-icon</h3>
+        <cdsw-icon name="search" id="icon-direct"></cdsw-icon>
+    </div>
+
+    <div class="test-case">
+        <h3>Button with icon</h3>
+        <cdsw-button label="Add Item" icon='{"name": "add"}' id="btn-icon"></cdsw-button>
+    </div>
+
+    <div class="test-case">
+        <h3>Filled icon</h3>
+        <cdsw-icon name="favorite" filled id="icon-filled"></cdsw-icon>
+    </div>
+</body>
+</html>

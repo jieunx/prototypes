@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Platform Home Example</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;700&family=Roboto+Mono:wght@400&family=Roboto:wght@400;500;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet" />
+  <link rel="stylesheet" href="../assets/styles.css">
+  <script src="../assets/components-compiled.min.js"></script>
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      background-color: var(--cm-sys-color-surface-variant);
+    }
+    .platform-content {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: var(--cm-ref-space-6) var(--cm-ref-space-8);
+    }
+    .dashboard-grid {
+      display: grid;
+      grid-template-columns: 2fr 1fr;
+      gap: var(--cm-ref-space-6);
+      margin-bottom: var(--cm-ref-space-8);
+      align-items: start;
+    }
+    .welcome-header {
+      margin-bottom: var(--cm-ref-space-6);
+    }
+    .welcome-title-row {
+      display: flex;
+      align-items: center;
+      gap: var(--cm-ref-space-3);
+      margin-bottom: var(--cm-ref-space-3);
+    }
+    .supercloud-logo {
+      width: 48px;
+      height: 48px;
+    }
+    .breadcrumbs-row, .project-info, .links-row {
+      display: flex;
+      align-items: center;
+      gap: var(--cm-ref-space-2);
+      margin-bottom: var(--cm-ref-space-2);
+    }
+    .project-info {
+      margin-bottom: var(--cm-ref-space-4);
+    }
+    .actions-toolbar {
+      display: flex;
+      gap: var(--cm-ref-space-3);
+      flex-wrap: wrap;
+    }
+    .developer-program {
+      background-color: var(--cm-sys-color-surface);
+      border-radius: 8px;
+      padding: var(--cm-ref-space-6);
+      border: 1px solid var(--cm-sys-color-hairline);
+    }
+    .developer-program-cta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-top: var(--cm-ref-space-4);
+    }
+    .content h2 {
+      margin-top: var(--cm-ref-space-8);
+      margin-bottom: var(--cm-ref-space-4);
+    }
+    .quick-access-section {
+      margin-top: var(--cm-ref-space-8);
+    }
+    .quick-access-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: var(--cm-ref-space-4);
+      margin-bottom: var(--cm-ref-space-6);
+    }
+    .qa-card {
+      display: flex;
+      align-items: center;
+      padding: var(--cm-ref-space-4);
+    }
+  </style>
+</head>
+<body>
+<cdsw-platform-bar project="google.com:cloud-design-system"></cdsw-platform-bar>
+
+<div class="platform-content">
+  <div class="dashboard-grid">
+    <div>
+      <div class="welcome-header">
+        <div class="welcome-title-row">
+          <img class="supercloud-logo" alt="Google Cloud logo" src="https://www.gstatic.com/pantheon/images/welcome/supercloud.svg">
+          <cdsw-text type="display" size="small">Welcome</cdsw-text>
+        </div>
+        
+        <div class="breadcrumbs-row">
+          <cdsw-text type="title" size="small">You're working in</cdsw-text>
+          <cdsw-breadcrumbs items='[{"label": "google.com", "href": "#"}, {"label": "...", "href": "#"}, {"label": "Cloud Design System"}]'></cdsw-breadcrumbs>
+        </div>
+
+        <div class="project-info">
+          <cdsw-text type="body" size="medium">Project number:</cdsw-text>
+          <cdsw-easy-copy
+            copy-text="162908958502"
+            tooltip-text="Copy to clipboard"
+            copied-tooltip-text="Copied"
+            always-show-copy-button
+          >
+            162908958502
+          </cdsw-easy-copy>
+          <cdsw-text type="body" size="medium">Project ID:</cdsw-text>
+          <cdsw-easy-copy
+            copy-text="google.com:cloud-design-system"
+            tooltip-text="Copy to clipboard"
+            copied-tooltip-text="Copied"
+            always-show-copy-button
+          >
+            google.com:cloud-design-system
+          </cdsw-easy-copy>
+        </div>
+
+        <div class="links-row">
+          <cdsw-link href="#" text="Dashboard"></cdsw-link>
+          <span><cdsw-link href="#" text="Cloud Hub"></cdsw-link>&nbsp;<cdsw-badge type="new"></cdsw-badge></span>
+        </div>
+      </div>
+
+      <div class="actions-toolbar">
+        <cdsw-button variant="stroked" primary label="Create a VM" icon='{"name": "add", "filled": true}'></cdsw-button>
+        <cdsw-button variant="stroked" primary label="Run a query in BigQuery" icon='{"name": "add", "filled": true}'></cdsw-button>
+        <cdsw-button variant="stroked" primary label="Deploy an application" icon='{"name": "add", "filled": true}'></cdsw-button>
+        <cdsw-button variant="stroked" primary label="Create a storage bucket" icon='{"name": "add", "filled": true}'></cdsw-button>
+      </div>
+    </div>
+
+    <div class="developer-program">
+      <cdsw-text type="body" size="large"> Join the Google Developer Program to learn new skills and dev tools at no cost. </cdsw-text>
+      <div class="developer-program-cta">
+        <cdsw-text type="body" size="large">Join Today.</cdsw-text>
+        <cdsw-button variant="text" primary icon='{"name": "arrow_forward"}'></cdsw-button>
+      </div>
+    </div>
+  </div>
+
+  <div class="content">
+    <cdsw-text type="title" size="large">Recommended based on your activities</cdsw-text>
+
+    <cdsw-promotion-card title="Unlock powerful insights from your images and documents with Cloud Vision API.">
+      <svg slot="image" fill="none" viewBox="0 0 101 108" aria-label="Illustration for the suggestion card" role="img" style="width: 101px; height: 108px;">
+        <path stroke="#4285F4" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.32" d="M83.47 66.49 7.12 102.36l21.75-74.51m12.49 38.64L7.12 102.36"></path>
+        <path stroke="black" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.32" d="M50.62 23.46 62.11 5.64l10.72 19.21 21.05 2.77-17.35 18.05 6.94 20.82-22.65-15.16-19.46 15.16 5.55-24.32-18.04-14.32 21.75-4.39Z"></path>
+      </svg>
+      <cdsw-text type="body" size="medium">
+        You use Logging for app data; now get data from images. Automatically extract text, detect objects, and understand image content to save time on manual business tasks.
+      </cdsw-text>
+      <div slot="actions">
+        <cdsw-button variant="stroked" label="Try the Vision API" primary icon-position="after" icon='{"name": "open_in_new"}'></cdsw-button>
+        <cdsw-button variant="text" label="See code samples" icon-position="after" icon='{"name": "open_in_new"}'></cdsw-button>
+      </div>
+    </cdsw-promotion-card>
+    
+    <div class="quick-access-section">
+      <cdsw-text type="title" size="large">Quick access</cdsw-text>
+      <div class="quick-access-grid">
+        <cdsw-card class="qa-card" appearance="outlined" link="#" aria-label="APIs & Services">
+          <cdsw-icon name="api"></cdsw-icon>
+          <cdsw-text type="label" size="medium">&nbsp;APIs & Services</cdsw-text>
+        </cdsw-card>
+        <cdsw-card class="qa-card" appearance="outlined" link="#" aria-label="IAM & Admin">
+          <cdsw-icon name="security"></cdsw-icon>
+          <cdsw-text type="label" size="medium">&nbsp;IAM & Admin</cdsw-text>
+        </cdsw-card>
+        <cdsw-card class="qa-card" appearance="outlined" link="#" aria-label="Billing">
+          <cdsw-icon name="payments"></cdsw-icon>
+          <cdsw-text type="label" size="medium">&nbsp;Billing</cdsw-text>
+        </cdsw-card>
+        <cdsw-card class="qa-card" appearance="outlined" link="#" aria-label="Compute Engine">
+          <cdsw-icon name="computer"></cdsw-icon>
+          <cdsw-text type="label" size="medium">&nbsp;Compute Engine</cdsw-text>
+        </cdsw-card>
+        <cdsw-card class="qa-card" appearance="outlined" link="#" aria-label="Cloud Storage">
+          <cdsw-icon name="folder"></cdsw-icon>
+          <cdsw-text type="label" size="medium">&nbsp;Cloud Storage</cdsw-text>
+        </cdsw-card>
+        <cdsw-card class="qa-card" appearance="outlined" link="#" aria-label="BigQuery">
+          <cdsw-icon name="search"></cdsw-icon>
+          <cdsw-text type="label" size="medium">&nbsp;BigQuery</cdsw-text>
+        </cdsw-card>
+        <cdsw-card class="qa-card" appearance="outlined" link="#" aria-label="VPC network">
+          <cdsw-icon name="hub"></cdsw-icon>
+          <cdsw-text type="label" size="medium">&nbsp;VPC network</cdsw-text>
+        </cdsw-card>
+        <cdsw-card class="qa-card" appearance="outlined" link="#" aria-label="Kubernetes Engine">
+          <cdsw-icon name="settings_applications"></cdsw-icon>
+          <cdsw-text type="label" size="medium">&nbsp;Kubernetes Engine</cdsw-text>
+        </cdsw-card>
+      </div>
+      <div class="footer">
+        <cdsw-button variant="stroked" primary label="View all products" icon='{"name": "apps"}'></cdsw-button>
+      </div>
+    </div>
+  </div>
+</div>
+</body>
+</html>

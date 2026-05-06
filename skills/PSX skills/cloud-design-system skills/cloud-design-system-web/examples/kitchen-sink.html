@@ -1,0 +1,348 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Kitchen Sink - Operations Dashboard</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;700&family=Roboto+Mono:wght@400&family=Roboto:wght@400;500;700&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="../assets/styles.css" />
+    <script src="https://www.gstatic.com/external_hosted/vega/vega.js"></script>
+    <script src="https://www.gstatic.com/external_hosted/vega_lite/vega-lite.js"></script>
+    <script src="https://www.gstatic.com/external_hosted/vega_embed/vega-embed.js"></script>
+    <script src="../assets/components-compiled.min.js"></script>
+    <style>
+      body {
+        margin: 0;
+        padding: 0;
+        background-color: var(--cds-surface-container-lowest);
+        font-family: 'Roboto', sans-serif;
+      }
+      .layout-wrapper {
+        display: grid;
+        grid-template-columns: 256px 1fr;
+        height: calc(100vh - 48px); /* minus platform bar */
+      }
+      .sidebar {
+        border-right: 1px solid var(--cds-outline-variant);
+        display: flex;
+        flex-direction: column;
+        background-color: var(--cds-surface);
+        overflow-y: auto;
+      }
+      .main-content {
+        display: flex;
+        flex-direction: column;
+        overflow-y: auto;
+        padding-bottom: 32px;
+      }
+      .content-area {
+        padding: 24px;
+        display: flex;
+        flex-direction: column;
+        gap: 24px;
+      }
+      /* Tab 1 Layout */
+      .overview-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 24px;
+      }
+      .cards-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+        gap: 24px;
+      }
+      /* Form Layout */
+      .form-container {
+        max-width: 600px;
+        display: flex;
+        flex-direction: column;
+        gap: 24px;
+      }
+    </style>
+  </head>
+  <body>
+    <cdsw-platform-bar
+      project="google.com:kitchen-sink-test"
+      console-nav-enabled
+    ></cdsw-platform-bar>
+
+    <div class="layout-wrapper">
+      <!-- Sidebar -->
+      <div class="sidebar">
+        <cdsw-section-nav
+          header='{"type": "header", "label": "Operations Mode", "icon": {"name": "tune"}}'
+          items='[
+          {"type": "item", "id": "overview", "label": "Overview", "icon": {"name": "dashboard"}, "active": true},
+          {"type": "item", "id": "monitors", "label": "Monitors", "icon": {"name": "monitoring"}},
+          {"type": "group", "label": "Infrastructure", "icon": {"name": "storage"}, "expanded": true, "items": [
+            {"type": "item", "id": "compute", "label": "Compute Instances"},
+            {"type": "item", "id": "clusters", "label": "Kubernetes Clusters"}
+          ]}
+        ]'
+        ></cdsw-section-nav>
+        <cdsw-panel header='{"title": "Resource Hierarchy"}'>
+          <cdsw-tree
+            nodes='[
+          {"id": "org1", "label": "My Organization", "expanded": true, "icon": "domain", "children": [
+            {"id": "folder1", "label": "Production", "expanded": true, "icon": "folder", "children": [
+              {"id": "proj1", "label": "kitchen-sink-prod", "icon": "tag"}
+            ]},
+            {"id": "folder2", "label": "Staging", "icon": "folder", "children": []}
+          ]}
+        ]'
+          ></cdsw-tree>
+        </cdsw-panel>
+      </div>
+
+      <!-- Main Content -->
+      <div class="main-content">
+        <cdsw-action-bar
+          title="Kitchen Sink Dashboard"
+          show-navigation-button
+          badge="preview"
+          show-close-button
+        >
+          <div slot="middle-buttons">
+            <cdsw-button variant="stroked" label="Export Data"></cdsw-button>
+            <cdsw-button variant="stroked" label="Share" icon='{"name": "share"}'></cdsw-button>
+          </div>
+          <div slot="right-buttons">
+            <cdsw-button variant="flat" primary label="Create Alert"></cdsw-button>
+          </div>
+        </cdsw-action-bar>
+
+        <cdsw-tabs>
+          <!-- TAB 1: OVERVIEW -->
+          <cdsw-tab label="Overview" active>
+            <div class="content-area">
+              <cdsw-scorecard>
+                <cdsw-scorecard-cell label="Total Requests (24h)" value="1.2B">
+                  <span slot="footnote" style="color: var(--cds-color-success)">
+                    +5.2% vs last week
+                  </span>
+                </cdsw-scorecard-cell>
+                <cdsw-scorecard-cell label="Error Rate" value="0.012%">
+                  <span slot="footnote" style="color: var(--cds-color-error)">
+                    +0.004% vs last week
+                  </span>
+                </cdsw-scorecard-cell>
+                <cdsw-scorecard-cell label="Active Instances" value="452"></cdsw-scorecard-cell>
+                <cdsw-scorecard-cell label="Compute Cost" value="$12,450"></cdsw-scorecard-cell>
+              </cdsw-scorecard>
+
+              <div class="overview-grid">
+                <cdsw-datavis-envelope
+                  title="CPU Usage Distribution"
+                  description="Visualizing CPU load across all active zones."
+                  specification='{
+                "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
+                "data": {
+                  "values": [
+                    {"zone": "us-central1-a", "cpu": 45}, 
+                    {"zone": "us-central1-b", "cpu": 60}, 
+                    {"zone": "us-central1-c", "cpu": 30},
+                    {"zone": "us-east1-b", "cpu": 80},
+                    {"zone": "us-east1-c", "cpu": 55}
+                  ]
+                },
+                "mark": "bar",
+                "encoding": {
+                  "x": {"field": "zone", "type": "nominal", "axis": {"labelAngle": 0}},
+                  "y": {"field": "cpu", "type": "quantitative"}
+                },
+                "width": "container",
+                "height": 200
+              }'
+                ></cdsw-datavis-envelope>
+                <cdsw-datavis-envelope
+                  title="Network Traffic"
+                  description="Ingress vs Egress (TB)"
+                  specification='{
+                "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
+                "data": {
+                  "values": [
+                    {"time": "00:00", "traffic": 1.2, "type": "Ingress"},
+                    {"time": "04:00", "traffic": 0.8, "type": "Ingress"},
+                    {"time": "08:00", "traffic": 3.4, "type": "Ingress"},
+                    {"time": "12:00", "traffic": 4.5, "type": "Ingress"},
+                    {"time": "16:00", "traffic": 4.1, "type": "Ingress"},
+                    {"time": "20:00", "traffic": 2.2, "type": "Ingress"},
+                    {"time": "00:00", "traffic": 0.5, "type": "Egress"},
+                    {"time": "04:00", "traffic": 0.3, "type": "Egress"},
+                    {"time": "08:00", "traffic": 1.2, "type": "Egress"},
+                    {"time": "12:00", "traffic": 2.8, "type": "Egress"},
+                    {"time": "16:00", "traffic": 3.1, "type": "Egress"},
+                    {"time": "20:00", "traffic": 1.5, "type": "Egress"}
+                  ]
+                },
+                "mark": "line",
+                "encoding": {
+                  "x": {"field": "time", "type": "ordinal"},
+                  "y": {"field": "traffic", "type": "quantitative"},
+                  "color": {"field": "type", "type": "nominal"}
+                },
+                "width": "container",
+                "height": 200
+              }'
+                ></cdsw-datavis-envelope>
+              </div>
+
+              <div class="cards-grid">
+                <cdsw-rich-card
+                  title="System Health"
+                  subtitle="Global Status"
+                  icon-name="monitor_heart"
+                  appearance="outlined"
+                >
+                  <div style="display: flex; flex-direction: column; gap: 16px">
+                    <cdsw-text type="body">Current processing load:</cdsw-text>
+                    <cdsw-progress-bar value="75" max="100"></cdsw-progress-bar>
+                    <div style="display: flex; align-items: center; gap: 8px">
+                      <cdsw-progress-spinner value="65"></cdsw-progress-spinner>
+                      <cdsw-text type="body">Syncing metadata...</cdsw-text>
+                    </div>
+                  </div>
+                  <cdsw-button slot="actions" label="View Logs"></cdsw-button>
+                </cdsw-rich-card>
+
+                <cdsw-card title="Recent Deployments" appearance="raised">
+                  <cdsw-checklist
+                    items='[
+                  {"state": "completed", "title": "API Gateway v2.4", "description": "Deployed successfully to us-central1"},
+                  {"state": "error", "title": "Worker Node Update", "description": "Failed health check. Rolled back."},
+                  {"state": "pending", "title": "Database Migration", "description": "Awaiting approval"}
+                ]'
+                  ></cdsw-checklist>
+                </cdsw-card>
+
+                <cdsw-card title="Quick Actions" appearance="outlined">
+                  <cdsw-cm-list
+                    items='[
+                  {"title": "Restart primary cluster", "prefixIcon": {"name": "restart_alt"}},
+                  {"title": "Scale up workers", "prefixIcon": {"name": "trending_up"}},
+                  {"title": "Download audit logs", "prefixIcon": {"name": "download"}}
+                ]'
+                  ></cdsw-cm-list>
+                </cdsw-card>
+              </div>
+            </div>
+          </cdsw-tab>
+
+          <!-- TAB 2: DETAILED DATA -->
+          <cdsw-tab label="Detailed Data">
+            <div class="content-area">
+              <cdsw-filter value="" filter-auto-suggester></cdsw-filter>
+              <cdsw-filter-chips selection="multiple">
+                <cdsw-chip label="Status: Running" selected removable></cdsw-chip>
+                <cdsw-chip label="Region: us-central1" selected removable></cdsw-chip>
+                <cdsw-chip label="Type: e2-micro" removable></cdsw-chip>
+              </cdsw-filter-chips>
+
+              <cdsw-table
+                title="Instance Inventory"
+                selection-mode="multiple"
+                show-selection-controls
+                show-columns-chooser
+                show-pagination
+                headers='[
+              {"key": "name", "label": "Instance Name", "sortable": true},
+              {"key": "status", "label": "Status"},
+              {"key": "cpu", "label": "CPU Utilization", "sortable": true},
+              {"key": "tags", "label": "Network Tags"},
+              {"key": "actions", "label": "Actions", "align": "right"}
+            ]'
+                rows='[
+              {
+                "cells": {
+                  "name": {"type": "link", "text": "worker-pool-a-01", "href": "#"},
+                  "status": {"type": "status-icon", "name": "check_circle", "status": "success"},
+                  "cpu": {"type": "meter", "value": 45, "text": "45%"},
+                  "tags": {"type": "tags", "items": [{"key-text": "env", "value-text": "prod"}, {"key-text": "tier", "value-text": "backend"}]},
+                  "actions": {"type": "overflow-menu", "menu": {"items": [{"items": [{"label": "Stop"}, {"label": "Reset"}]}]}}
+                }
+              },
+              {
+                "cells": {
+                  "name": {"type": "link", "text": "worker-pool-a-02", "href": "#"},
+                  "status": {"type": "status-icon", "name": "cancel", "status": "error"},
+                  "cpu": {"type": "meter", "value": 98, "text": "98%"},
+                  "tags": {"type": "tags", "items": [{"key-text": "env", "value-text": "prod"}, {"key-text": "tier", "value-text": "backend"}]},
+                  "actions": {"type": "overflow-menu", "menu": {"items": [{"items": [{"label": "Stop"}, {"label": "Reset"}]}]}}
+                }
+              },
+              {
+                "cells": {
+                  "name": {"type": "link", "text": "bastion-host-01", "href": "#"},
+                  "status": {"type": "status-icon", "name": "check_circle", "status": "success"},
+                  "cpu": {"type": "meter", "value": 5, "text": "5%"},
+                  "tags": {"type": "tags", "items": [{"key-text": "env", "value-text": "sec"}]},
+                  "actions": {"type": "overflow-menu", "menu": {"items": [{"items": [{"label": "Stop"}, {"label": "Reset"}]}]}}
+                }
+              }
+            ]'
+              ></cdsw-table>
+            </div>
+          </cdsw-tab>
+
+          <!-- TAB 3: CONFIGURATION -->
+          <cdsw-tab label="Configuration">
+            <div class="content-area">
+              <cdsw-message type="warning">
+                <span slot="content">
+                  Modifying these settings will restart all associated worker nodes. Proceed with
+                  caution.
+                </span>
+                <cdsw-button slot="actions" variant="text" label="Learn more"></cdsw-button>
+              </cdsw-message>
+
+              <div class="form-container">
+                <cdsw-text-field
+                  label="Cluster Name"
+                  value="kitchen-sink-cluster-primary"
+                  hint="Alphanumeric characters only"
+                ></cdsw-text-field>
+
+                <cdsw-select
+                  label="Default Machine Type"
+                  value="e2-standard-4"
+                  options='["e2-micro", "e2-small", "e2-medium", "e2-standard-2", "e2-standard-4", "e2-standard-8"]'
+                ></cdsw-select>
+
+                <cdsw-radio-group
+                  name="autoUpgrade"
+                  label="Node Auto-Upgrade Policy"
+                  value="enabled"
+                  items='[
+              {"label": "Enabled (Recommended)", "value": "enabled"},
+              {"label": "Disabled", "value": "disabled"}
+            ]'
+                ></cdsw-radio-group>
+
+                <cdsw-slide-toggle label="Enable Cloud Logging" selected></cdsw-slide-toggle>
+
+                <cdsw-date-picker label="Maintenance Window Start"></cdsw-date-picker>
+
+                <cdsw-divider spacing="16px"></cdsw-divider>
+
+                <div>
+                  <cdsw-button variant="flat" primary label="Save Settings"></cdsw-button>
+                  <cdsw-button variant="text" label="Cancel"></cdsw-button>
+                </div>
+              </div>
+            </div>
+          </cdsw-tab>
+        </cdsw-tabs>
+      </div>
+    </div>
+  </body>
+</html>
